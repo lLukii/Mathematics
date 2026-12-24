@@ -1,0 +1,775 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{palatino}
+\usepackage{amsmath, amssymb}
+\usepackage{algorithm}
+\usepackage{amsfonts}       % blackboard math symbols
+\usepackage{nicefrac}   
+\usepackage{titlesec}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\pd}{\partial}
+\newcommand{\bs}{\boldsymbol}
+\title{Math 250: Calculus III Notes}
+\author{Yichen Jiao}
+\date{August 2026}
+
+\begin{document}
+\maketitle
+Compilation of notes from CUNY Hunter College's Math 25000 (Multivariable Calculus) course. \textit{Please note that you shouldn't use this as a primary source to study Calc 3. I glossed over lots of fairly important definitions, and some sections introduce dense terminology that's not essential at this point}. 
+\tableofcontents
+\newpage
+\section{August 31st}
+Dang just the syllabus??? Ok so I def overprepared for ts. Oh shit 80-20 grading so I MIGHT need to lock in. Rip no LaTeX homework :(
+
+\section{September 2nd}
+\subsection{Vectors}
+Vectors in 2d and 3d space. Very self-explanatory blah blah blah. The point $(0,0,0)$ is the origin in 3d space lol. Likewise, the triple $(2,4,4)$ denotes a vector with $x=2,y=4$ and $z=4$. Mathematically, the n-dimensional Euclidean space is denoted as $\R^n$. 
+
+\subsection{Vector/Scalar oprations}
+Given two vectors $\vec a=(a_1,a_2,a_3)$ and $\vec b=(b_1,b_2,b_3)$, we define their sum to be
+\begin{equation}
+    \vec a+\vec b=(a_1+b_1,a_2+b_2,a_3+b_3)
+\end{equation}
+The vector $\boldsymbol{0}=(0,0,0)$ is the \textbf{zero element} of $\R^3$ and $(-a_1,-a_2,-a_3)$ is the \textbf{additive inverse} of $a$. This is because $a+\boldsymbol{0}=a$ and $a+(-a)=\boldsymbol{0}$. Scalar multiplication just applies the operation to all components in the vector. You can think of them geometrically as rays pointing from the origin to $(a_1,a_2,a_3)$ (duh). \\
+
+This is just precalc, but you can visualize vector addition/subtraction with a parallelogram: just start vector $b$ at the tail of $a$ and the vector from the origin to the resulting point is just $a+b$. A vector $k\vec a$ has a magnitude $|k|$ times greater than $\vec a$. 
+
+\subsection{Basis vectors in $\R^3$}
+The standard basis in $\R^3$ is just $\hat i, \hat j$ and $\hat k$ where $\hat i=(1,0,0), \hat j=(0,1,0)$ and $\hat k=(0,0,1)$. To throw in some linear algebra terminology, any vector in $\R^3$ can be written as a linear combination of the basis vectors. In other words
+\begin{equation}
+    \vec a=a_1\hat i+a_2\hat j+a_3\hat k
+\end{equation}
+
+Obviously, for two points $P=(x,y,z)$ and $P'=(x',y',z')$, the vector from $P$ to $P'$ is just \[
+    \vec v=(x'-x)\hat i+(y'-y)\hat j+(z'-z)\hat k
+\]
+
+\subsection{Line segments}
+The line $l$ can be defined parametrically as $l(t)=\vec a+t\vec b$. In 3d space, the components are
+\begin{gather*}
+    x=x_1+at \\
+    y=y_1+bt \\
+    z=z_1+ct
+\end{gather*} where $\vec a=(x_1,y_1,z_1)$ and $\vec b=(a,b,c)$. \\
+\textbf{Example 1:} The line through $(3,-1,2)$ in the direction $2\hat i+3\hat j-4\hat k$ is $l(t)=(3+2t)\hat i-(1+3t)\hat j+(2+4t)\hat k$. \\
+
+\noindent \textbf{Example 2:} Do lines $(x,y,z)=(t,1-6t,2t+8)$ and $(x,y,z)=(3t+1,2t,0)$ intersect? Oh bruh my prof just assumes they intersect at the same time. Yeah I mean otherwise it's linalg stuff lowk. Alr so just do $t=3t+1, 1-6t=2t$ and $2t+8=0$ so you get $t=-1/2, 1/8$ and $t=-4$. Obviously, these happen at different times thus the lines don't intersect. \\
+
+You can also sort of generalize point-slope form. If the line passes through both $P=(x_1,y_1,z_1)$ and $Q=(x_2,y_2,z_2)$, then $\vec v$ is just $(x_2-x_1,y_2-y_1,z_2-z_1)$. Hence, 
+\begin{gather*}
+    x=x_1+(x_2-x_1)t \\
+    y=y_1+(y_2-y_1)t \\
+    z=z_1+(z_2-z_1)t
+\end{gather*}
+
+By eliminating $t$, we also have
+\[
+\frac{x-x_1}{x_2-x_1}=\frac{y-y_1}{y_2-y_1}=\frac{z-z_1}{z_2-z_1}
+\]
+
+\noindent \textbf{Example 3:} The equation of the line through $(2,1,-3)$ and $(6,-1,-5)$ is $(x,y,z)=(2+4t,1-2t,-3-2t)$. 
+
+\section{September 7th}
+\subsection{Dot Product}
+Given two vectors in $\R^3$ where $\boldsymbol{a}=a_1\hat i+a_2\hat j+a_3\hat k$ and $\boldsymbol{b}=b_1\hat i+b_2\hat j+b_3\hat k$. We define their \textbf{dot product} to be
+\begin{equation}
+    \boldsymbol{a}\cdot \boldsymbol{b}=a_1b_1+a_2b_2+a_3b_3
+\end{equation}
+
+More rigorously, this operation is also called an \textit{inner product}, and it returns a scalar quantity given two vectors. The inner product of $\boldsymbol{a}$ and $\boldsymbol{b}$ is usually denoted as $\langle a, b\rangle$. Trivially, the dot product satisfies distributivity, commutativity, and associativity. \\
+
+Unit vectors are vectors with norm (i.e. magnitude) 1. To normalize a vector $a \in \R^n$, we can find the vector $a'=\frac{a}{\|a\|}$ where $\|a\|=\sqrt{\sum_{i=1}^n a_i^2}$. Intuitively, the distance from the endpoint of $\boldsymbol{a}$ and $\boldsymbol{b}$ is $\|\boldsymbol{b}-\boldsymbol{a}\|$. 
+
+\subsection{Angle between vectors}
+\textbf{Theorem 1:} Let $\boldsymbol{a}$ and $\boldsymbol{b}$ be vectors in $\R^n$ and $\theta$, where $0\le \theta\le \pi$, be the angle between them. Then, we must have
+\begin{equation}
+    \boldsymbol{a}\cdot\boldsymbol{b}=\|a\|\|b\|\cos\theta
+\end{equation}
+It follows that the angle between the vectors is
+\begin{equation}
+    \theta=\arccos\Big(\frac{a\cdot b}{\|a\|\|b\|}\Big)
+\end{equation}
+Recall that this is just the cosine similarity metric. This can be proved using the law of cosines, as one can show that
+\[\|b-a\|^2=\|a\|^2+\|b\|^2-2\|a\|\|b\|\cos\theta \]
+
+\textbf{Corollary 1:} A direct consequence of this property is the \textbf{Cauchy-Schwartz Inequality}, which states that, for any two vectors $\boldsymbol{a}$ and $\boldsymbol{b}$, we must have
+\begin{equation}
+    |a\cdot b|\le \|a\|\|b\|
+\end{equation}
+
+Another cool property is the \textbf{othrogonal projection} of a vector $v$ onto $a$, which is a vector $p$ whose tip is obtained by drawing a perpendicular line from $v$ to $a$. Note: recall that two vectors are orthogonal if their dot product is 0. Since $p$ and $a$ point in the same direction, we can express it as 
+\[\vec p=\frac{\|v\|\cos\theta}{\|a\|}\vec a\]
+Simplifying this result gives us
+\begin{align*}
+    \vec p=\frac{\|v\| \frac{v\cdot a}{\|v\|\|a\|}}{\|a\|}\vec a =\frac{v\cdot a}{\|a\|^2}\vec a
+\end{align*}
+
+\section{September 9th}
+Recall that matrices are just linear mappings that transform vectors. They're written as a grid of numbers. 
+\[A=\begin{bmatrix}
+    1 & 2 \\
+    3 & 4
+\end{bmatrix}, B=\begin{bmatrix}
+    6 & 7 \\ 
+    4 & 1
+\end{bmatrix}\]
+\subsection{Determinants}
+Because I've done so much machine learning, I'll just skip all the properties of matrices for now. The \textbf{determinant} describes how much space (area or volume) the matrix transformation squeezes out. If the vector lies on the same line, then the determinant is 0. Define a $2\times2$ matrix as follows: 
+\[
+A=\begin{bmatrix}
+    A_1 & A_2 \\
+    A_3 & A_4
+\end{bmatrix}
+\]
+We have
+\[
+\det A=
+\begin{vmatrix}
+    A_1 & A_2 \\
+    A_3 & A_4
+\end{vmatrix}=A_1A_4-A_2A_3
+\]
+The $3\times 3$ variant is a lot more complicated. Now, let's define $A$ as
+\[A=\begin{bmatrix}
+    A_1 & A_2 & A_3 \\
+    A_4 & A_5 & A_6 \\
+    A_7 & A_8 & A_9
+\end{bmatrix}\]
+The determinant of this matrix is
+\[
+\det A=\begin{vmatrix}
+    A_1 & A_2 & A_3 \\
+    A_4 & A_5 & A_6 \\
+    A_7 & A_8 & A_9
+\end{vmatrix}
+=A_1\begin{vmatrix} A_5 & A_6 \\ A_8 & A_9 \end{vmatrix}-
+A_2\begin{vmatrix}
+    A_4 & A_6 \\ A_7 & A_9
+\end{vmatrix}+A_3\begin{vmatrix}
+    A_4 & A_5 \\ A_7 & A_8
+\end{vmatrix}
+\]
+There are also several useful properties of determinants that can be easily proven: 
+\begin{enumerate}
+    \item Interchanging rows/columns results in a change in sign
+    \item We can factor out any scalar common to a row or column. For instance,
+    \[\begin{vmatrix} ka_1 & ka_2 \\ a_3 & a_4 \end{vmatrix}=k\begin{vmatrix} a_1 & a_2 \\ a_3 & a_4 \end{vmatrix}\]
+    \item Adding another row/column doesn't change the determinant. For instance, 
+    \[\begin{vmatrix} a_1 & a_2 \\ a_3 & a_4 \end{vmatrix}=\begin{vmatrix} a_1+b_1 & a_2+b_2 \\ a_3 & a_4 \end{vmatrix}=\begin{vmatrix} a_1+b_1 & a_2 \\ a_3+b_3 & a_4 \end{vmatrix}\]
+\end{enumerate}
+\subsection{Cross Product}
+My favorite fucking thing from physics, let's goo bro. Anyways, there's actually a pretty neat definition using determinants: \\
+
+\textbf{Definition 1:} Let $\boldsymbol{a}=a_1\hat i+a_2\hat j+a_3\hat k$ and $\boldsymbol{b}=b_1\hat i+b_2\hat j+b_3\hat k$ are vectors in $\R^3$. The cross product is defined as 
+\begin{equation}
+    \boldsymbol{a} \times \boldsymbol{b}=\begin{vmatrix}
+        \hat i & \hat j & \hat k \\
+        a_1 & a_2 & a_3 \\
+        b_1 & b_2 & b_3
+    \end{vmatrix}
+\end{equation}
+
+\textbf{Example 1:} Compute the cross product of $\boldsymbol{a}=5\hat i+3\hat j+2\hat k$ and $\boldsymbol{b}=-\hat i+7\hat j+3\hat k$ \\
+We have \[\boldsymbol{a}\times \boldsymbol{b}
+=\begin{vmatrix}
+    \hat i & \hat j & \hat k \\
+    5 & 3 & 2 \\ -1 & 7 & 3
+\end{vmatrix}=\hat i\begin{vmatrix}
+    3 & 2 \\ 7 & 3 \end{vmatrix}-\hat j\begin{vmatrix}
+        5 & 2 \\ -1 & 3
+    \end{vmatrix} +\hat k\begin{vmatrix}
+        5 & 3 \\ -1 & 7
+    \end{vmatrix}
+    =-5\hat i+17\hat j+38\hat k
+\]
+
+\textbf{Definition 2:} The equation of plane $P$ through $(x_0,y_0,z_0)$ with normal vector $n=A\hat i+B\hat j+C\hat k$ is \[
+A(x-x_0)+B(y-y_0)+C(z-z_0)=0
+\]
+
+Say that we wanted to find the distance from a point $(x_0,y_0,z_0)$ to a plane $Ax+By+Cz+D=0$. The formula for this distance $d$ is given by 
+\[
+d=\frac{|Ax_0+By_0+Cz_0+D|}{\sqrt{A^2+B^2+C^2}}
+\]
+\newpage
+\section{September 14th}
+\subsection{Cylindrical and Spherical coordinates}
+Recall that for 2d space, an alternative way of expressing points is using polar coordinates, represented as $(r, \theta)$ instead of the traditional $(x,y)$. We can convert between them as follows: 
+\begin{align*}
+    x=r\cos\theta, y=r\sin\theta \\
+    r=\sqrt{x^2+y^2}, \theta=\arctan\left(\frac{y}{x}\right)
+\end{align*}
+
+What if we wanted to extend polar coordinates to 3D somehow? It turns out that there are two common ways of doing this: cylindrical and spherical coordinates. The former is simple: add a $z$ component on top of $r$ and $\theta$ so each coordinate is $(r,\theta,z)$. You can visualize this as a cylinder, since fixing $z$ is equivalent to expressing polar coordinates for a horizontal cross section. \\
+
+But what if we wanted to expand polar coordinates to their full, 3D counterpart? That's essentially what spherical coordinates are, which, as their name suggests, draw out a sphere instead. Spherical coordinates introduce an additional parameter $\phi$ on top of $\rho$ (same as radius) and $\theta$ to account for the angle formed by the $z$-axis. Given a point $(x,y,z)\in \R^3$, we define spherical coordinates $(\rho,\theta,\phi)$ where 
+\begin{align*}
+    \rho=\sqrt{x^2+y^2+z^2}\\
+    x=\sin\phi\cos\theta, y=r\sin\phi\sin\theta, z=r\cos\phi
+\end{align*}
+
+It follows that we convert Cartesian coordinates to spherical coordinates as follows: 
+\begin{align*}
+    \rho=\sqrt{x^2+y^2+z^2} \\
+    \theta=\arctan\left(\frac{y}{x}\right), \phi=\arccos\left(\frac{z}{\rho}\right)
+\end{align*}
+
+\section{September 16th}
+\subsection{$n$-Dimensional Euclidian Space}
+I'm an ML geek, so this is kinda intuitive stuff. You can generalize 3d space into an arbitrary number of dimensions, which can be denoted as $\R^n$. Algebraically, the properties of $\R^3$ vectors hold for vectors in $\R^n$. That is, for vectors $\vec a=(a_1,\dots,a_n)\in \R^n$ and $\vec b=(b_1,\dots,b_n)\in \R^n$, we have
+\begin{itemize}
+    \item $\vec a+\vec b=(a_1+b_1,a_2+b_2,\dots,a_n+b_n)$ 
+    \item for any real number $\alpha\in \R$, $\alpha(\vec a+\vec b)=\alpha\vec a+\alpha\vec b$
+\end{itemize}
+Alr imma skip this section cuz it's kinda common sense lol. 
+
+\section{September 23rd}
+\subsection{Real-Valued Functions}
+Pretty sure this is mostly just formalized notation, but it's helpful stuff to know. Define function $f$ with domain $\R^n$ and range $\R^m$. If $m>1$, $f$ is a vector-valued function. Otherwise, it's a scalar-valued function. For instance, $f(x,y,z)=(x^2+y^2+z^2)^{3/2}$ is a scalar-valued function. More formally, we can write $f$ as follows: 
+\[
+f:(x,y,z)\mapsto (x^2+y^2+z^2)^{3/2}
+\]
+where the arrow symbol signifies that $f$ maps the input to the output. More formally, when $f:U\subset\R^n\to \R$, we say that $f$ is an n-variable real-valued function with domain $U$ (which is a subset of $\R^n$). \\
+
+\textbf{Definition 1:} Let $f:U\subset\R^n\to \R$. Define the \textbf{graph} of $f$ to be the subset of $\R^{n+1}$ containing all points $(x_1,\dots,x_n,f(x_1,\dots,x_n))$. 
+
+\subsection{Level Sets, Curves and Surfaces}
+Suppose $f(x,y,z)=x^2+y^2+z^2$. A \textbf{level set} is a subset of $\R^3$ where $f$ is fixed. For instance, $x^2+y^2+z^2=1$, a unit sphere, is a level set of $f$. \\
+
+\textbf{Example 1:} the function $f:(x,y)\mapsto x+y+2$ intersects $z=0$ along the line $y=-x-2$. For any value $c\in\R$, the level curve of $c$ is defined by the line $y=-x+(c-2)$. This can also be expressed by the set
+\[
+L_c=\{(x,y)\mid y=-x+(c-2)\}\subset \R^2
+\]
+\textbf{Definition 2:} Let $f:U\in \R^n\to \R$ and let $c\in \R$. The level set of value $c$ can be expressed as the general set $L_c$ such that 
+\begin{equation}
+L_c=\{x\in U\mid f(x)=c\}\subset \R^n
+\end{equation}
+
+\textbf{Example 2:} The function $f:\R^3\to\R$ defined by $f(x,y,z)=x^2+y^2-z^2$ is built by stacking infinitely many hyperboloids (3d version of a hyperbola). Fixing $f$ such that $x^2+y^2-z^2=c$, we get a figure that's similar to an hourglass. 
+
+\newpage
+\section{September 28th}
+\subsection{Open Sets}
+We begin formulating the concept of an open set by defining an open disk. Let $x_0\in \R^n$ and $r$ be a positive real number. The \textbf{open disk} of $r$ and $x_0$, denoted as $D_r(x_0)$, is the set of points $x$ such that $\|x-x_0\|<r$. \\
+
+\textbf{Definition 1:} Let $U\subset \R^n$. We call $U$ an \textbf{open set} when, for every point $x_0$ in $U$ there exists some $r>0$ such that $D_r(x_0)\subset U$. \\
+Intuitively, an open set doesn't include boundary points, so you can get infinitesimally close to the edge of the set and still have some "wiggle room". \\
+
+\textbf{Theorem 1:} For all $x_0\in \R^n$ and $r>0$, $D_r(x_0)$ is an open set. 
+
+This is also referred to as a \textbf{neighborhood} of a point, which is an open set containing the point $x$.\\
+
+\textbf{Definition 2:} Let $A\subset \R^n$. A point $x\in \R^n$ is called a boundary point if every neighborhood of $x$ contains some point in and outside of $A$. 
+
+\subsection{Limits and Continuity}
+I guess we can now talk about limits in a rigorous way, unlike how they were introduced in AP Calc. Oh boy, this is about to get a bit harder ig... \\
+
+\textbf{Definition 3:} Let $f:A\subset\R^n\to \R^m$. Let $x_0$ be a boundary point of $A$ or in $A$, and let $N$ be a neighborhood of $b\in\R^m$. We say that $f(x)$ approaches $b$ as $x$ approaches $x_0$ if there exists a neighborhood $U$ of $x_0$ such that $x\ne x_0, x\in U$ and $x\in A$ imply $f(x)\in N$ (i.e. given any neighbor of $b$, $f$ is eventually in it). Usually, we write this idea as
+\begin{equation}
+    \lim_{x\to x_0} f(x)=b
+\end{equation}
+
+\textbf{Problem 1:} Given $f(x,y)=x^2+y^2+2$, compute 
+\[\lim_{(x,y)\to(0,1)} f(x,y)\]
+We have
+\[\lim_{(x,y)\to(0,1)} f(x,y)=\lim_{(x,y)\to(0,1)} x^2+y^2+2=3\]
+
+The idea of continuity is also fairly simple (from Calc BC): 
+\textbf{Definition 4:} Let $f:A\subset\R^n\to\R^m$ be a function with domain $A$. If $x_0\in A$, we say $f$ is \textbf{continuous} iff for all $x_0$
+\begin{equation}
+    \lim_{x\to x_0} f(x)=f(x_0)
+\end{equation}
+It follows that continuous functions satisfy various properties (e.g., scalar multiplication or adding/multiplying two continuous functions yields another continuous function). The one worth noting is that a function $f:\R^n\to \R^m$ is continuous if $f_1(x),f_2(x),\dots,f_m(x)$ are continuous as well. \\
+
+\textbf{Problem 2:} Show that $f(x,y)=\left(x^2y, \frac{y+x^3}{1+x^2}\right)$ is a continuous function. 
+
+Note that a function mapping $\R^2\to \R^2$ is continuous if each component is also continuous. Both $x^2y$ and $\frac{x^3+y}{x^2+1}$ are valid for all $x$ and $y$. Hence, $f$ is a continuous function. \\
+
+A very famous way of defining the limit is using the dreaded epsilon-delta approach.
+
+\textbf{Theorem 2:} Let $f:A\subset\R^n\to\R^m$ where $x_0$ is a boundary point of $A$ or in $A$. The limit $\lim_{x\to x_0}f(x)=b$ iff for every number $\varepsilon>0$ there exists $\delta>0$ such that for any $x\in A$ satisfying $0<\|x-x_0\|<\delta$ we have $\|f(x)-b\|<\varepsilon$. 
+
+This is just a more mathematical way of describing the open-set/neighbor definition of a limit: if there's always an open disk such that moving $x$ closer to $x_0$ causes $f(x)$ to lie within the disk, then a limit must exist; it's almost like a game. \\ 
+
+\textbf{Problem 3:} Prove that
+\[\lim_{(x,y)\to(0,0)} x=0\]
+Note that $\|(x,y)-(0,0)\|=\sqrt{x^2+y^2}<\delta$ suggests that $|x-0|<\sqrt{x^2+y^2}<\delta$. Thus, our goal is to find some $\delta>0$ such that $|x-0|<\varepsilon$ and $\sqrt{x^2+y^2}<\delta$. If we pick $\varepsilon=\delta$, the second inequality suggests that $|x-0|<\varepsilon$ must hold, suggesting that the limit is zero. \\
+
+\textbf{Problem 4:} Prove that
+\[\lim_{(x,y)\to (0,0)} \frac{x^2}{\sqrt{x^2+y^2}}=0\]
+
+Suppose that $\varepsilon=\delta$ where
+\[
+\left|\frac{x^2}{\sqrt{x^2+y^2}}-0\right|<\varepsilon
+\]
+
+Since $\|(x,y)-(0,0)\|=\sqrt{x^2+y^2}$, we can do some algebraic manipulations to find that
+\[
+\left|\frac{x^2}{\sqrt{x^2+y^2}}-0\right|\le |x|\le \sqrt{x^2+y^2}<\varepsilon=\delta
+\]
+Hence, completing the proof. 
+
+The epsilon-delta definition also allows us to reformulate continuity: \\
+
+\textbf{Theorem 3:} Let $f:A\subset\R^n\to\R^m$. $f$ is continuous at $x_0\in A$ if, for every $\varepsilon>0$ there exists some $\delta>0$ where \[\|x-x_0\|<\delta \implies \|f(x)-f(x_0)\|<\varepsilon \] for $x\in A$. 
+
+\section{September 30th}
+\subsection{Partial Derivatives}
+Continuity focuses on whether or not a surface has breaks, but differentiability concerns whether or not that surface is smooth enough such that there is a unique tangent plane. \\
+
+Intuitively, partial derivatives measures how much a single variable changes with respect to all the variables. \\
+
+\textbf{Definition 1:} Let $U\subset\R^n$ be an open set and suppose that $f:U\subset\R^n\to\R$ is a real-valued function. The partial derivative $\frac{\pd f}{\pd x_i}$ is defined as
+\begin{equation}
+    \frac{\pd f}{\pd x_i}=\lim_{h\to 0}\frac{f(x_1,\dots,x_i+h,\dots,x_n)-f(x_1,\dots,x_i,\dots,x_n)}{h}
+\end{equation}
+This basically means that any variable that's not what we're differentiating is treated as a constant. \\
+
+\textbf{Example 1:} Find $\pd f/\pd x$ if 
+\[
+f(x,y)=\frac{xy}{\sqrt{x^2+y^2}}
+\]
+We have
+\[
+\frac{\pd f}{\pd x}=\frac{y\sqrt{x^2+y^2}-x^2y/\sqrt{x^2+y^2}}{x^2+y^2}
+\]
+\textbf{Example 2:} Find the partial derivative $\pd f/\pd x$ if $f(x,y)=\cos(xy)+x\cos(y)$. \\
+\[
+\frac{\pd f}{\pd x}=-y\sin(xy)+\cos(y)
+\]
+And then the question just asks you to plug $x_0$ and $y_0$ in. Boooring..... I want theorems, not dumbahh computations (lowk cope cuz I messed up an AMC 8 level contest :/)
+
+\subsection{Differentiability for two variables}
+Ugh... this gets annoying. \\
+
+\textbf{Definition 2:} Let $f:\R^2\to\R$. We say that $f$ is \textbf{differentiable} if $\pd f/\pd x$ and $\pd f/\pd y$ exist at $(x_0,y_0)$ and if
+\[
+\lim_{(x,y)\to(x_0,y_0)} \frac{f(x,y)-f(x_0,y_0)-(x-x_0)\frac{\pd f}{\pd x}|_{(x_0,y_0)}-(y-y_0)\frac{\pd f}{\pd y}|_{(x_0,y_0)}}{\|(x,y)-(x_0,y_0)\|}=0
+\]
+Notice that this is just saying how good of an approximation the derivatives are: if the function is differentiable, then the linear approximation using these derivatives must be as close to the actual function value as possible when the points are closer. 
+
+On this note, we can define the idea of a tangent plane (3d-equivalent of linearization). \\
+
+\textbf{Definition 3}: Let $f:\R^2\to\R$ be differentiable at $\boldsymbol{x_0}=(x_0,y_0)$. The tangent plane of $(x_0,y_0,f(x_0,y_0))$ is defined as
+\begin{equation}
+    z=f(x_0,y_0)+\frac{\pd f}{\pd x}\Big|_{(x_0,y_0)}(x-x_0)+\frac{\pd f}{\pd y}\Big|_{(x_0,y_0)}(y-y_0)
+\end{equation}
+Again, this is just taking a small step in both the x and y direction. \\
+
+\textbf{Example 3:} Find the tangent plane of $f(x,y)=x^2+y^4+e^{xy}$ at point $(1,0,2)$. 
+Computing the partial derivatives, we see that $\pd f/\pd x=2x+ye^{xy}$ and $\pd f/\pd y=4y^3+xe^{xy}$. Plugging some shii in, the tangent plane is thus
+\[
+z=2+x-1+y=1+x+y
+\]
+We can also generalize Definition 2 for any vector-valued function. \\
+
+\textbf{Definition 4:} Let $U$ be an open set in $\R^n$ and $f:\R^n\to\R^m$ be a function. $f$ is differentiable at $x_0\in U$ if the partial derivatives of $f$ exist and 
+\begin{equation} \label{diff_condition}
+    \lim_{x\to x_0}\frac{\|f(x)-f(x_0)-T(x-x_0)\|}{\|x-x_0\|}
+\end{equation}
+where $T=Df(x)$ is an $m\times n$ matrix of derivatives $\pd f_i/\pd x_j$ evaluated at $x_0$. The matrix $T$ is sometimes called a Jacobian (or matrix of partial derivatives). 
+\[
+T=\begin{bmatrix}
+    \frac{\pd f_1}{\pd x_1} & \dots & \frac{\pd f_1}{\pd x_n} \\
+    \vdots & \ddots & \vdots \\
+    \frac{\pd f_m}{\pd x_1} & \dots & \frac{\pd f_m}{\pd x_n}
+\end{bmatrix}
+\]
+Meanwhile, $T(x-x_0)$ just multiplies the pairs of derivatives with $x-x_0$, resulting in a column vector with $n$ entries such that the $i$th entry is equal to
+\[
+\sum_{j=1}^n \frac{\pd f_i}{\pd x_j} (x-x_0)_j
+\]
+\textbf{Example 4}: Given a function $f:\R^2\to\R^2$ where $f_1(x,y)=e^{x+y}+y$ and $f_2(x,y)=y^2x$, the matrix $D f(x,y)$ is
+\[
+Df(x,y)=\begin{bmatrix}
+    e^{x+y} & e^{x+y}+1 \\
+    y^2 & 2xy
+\end{bmatrix}
+\]
+\subsection{Gradients}
+\textbf{Definition 5:} For a real-valued function $f:U\subset\R^n\to\R$, the vector
+\begin{equation}
+    \nabla f(x)=
+    \begin{bmatrix}
+        \frac{\pd f}{\pd x_1} \\
+        \frac{\pd f}{\pd x_2} \\
+        \vdots \\
+        \frac{\pd f}{\pd x_n}
+    \end{bmatrix}
+\end{equation}
+is called the \textbf{gradient} of a function. Note that $(Df(x))^\top=\nabla f(x)$. 
+
+\section{October 5th}
+\subsection{Paths and Curves}
+A \textbf{path} is a parametric function that describes how a point moves over time. At time $t$, the path function can be expressed as
+\begin{equation}
+    \boldsymbol{c}(t)=(x(t),y(t),z(t))
+\end{equation}
+The curve is what the path traces out. Pretty intuitive, but might be helpful for robotics. It follows that the velocity vector $\boldsymbol{c}'(t)$ can be defined as
+\begin{equation}
+    \boldsymbol{c}(t)=\lim_{h\to 0}\frac{\boldsymbol{c}(t+h)-\boldsymbol{c}(t)}{h}
+\end{equation}
+
+Obviously, speed is the magnitude of the velocity vector, which is just $\|\boldsymbol{c}'(t)\|$. \\
+
+\textbf{Definition 1:} If $\boldsymbol{c}(t)$ is a path and $\boldsymbol{c}'(t_0)\ne\boldsymbol{0}$, the tangent line to $t_0$ is
+\begin{equation}
+    l(t)=\boldsymbol{c}(t_0)+(t-t_0)\boldsymbol{c}'(t_0)
+\end{equation}
+
+I mean ig I'll write the example cuz why not?? meowwwww 
+
+\textbf{Example 1:} A particle follows the path $c(t)=(e^t,e^{-t},\cos t)$ until $t=1$ when it flies off on a tangent. Find its position at $t=3$. \\
+
+The velocity vector is $c'(t)=(e^t,-e^{-t},-\sin t)$ so we have $c'(1)=(e,-e^{-1},-\sin 1)$. Thus, the position at $t=3$ is
+\[
+c(3)=(3e,-e^{-1},\cos 1-2\sin 1)
+\]
+
+\subsection{Properties of a derivative}
+So obviously I remember the chain rule from Calc 1. Namely, 
+\[
+\frac{dz}{dx}=\frac{dz}{dy}\cdot\frac{dy}{dz}
+\]
+Now, let's look at a multivariable function. If $z=f(u,v,w)$ where $u=g(x), v=h(x)$ and $w=k(x)$, the derivative of $z$ with respect to $x$ can be written as follows: 
+\begin{equation}
+    \frac{dz}{dx}=\frac{\partial z}{\partial u}\frac{du}{dx}+\frac{\partial z}{\partial w}\frac{dw}{dx}+\frac{\pd z}{\pd v}\frac{dv}{dx}
+\end{equation}
+There's also another case of the chain rule where the inner variables are multivariate functions (e.g., $u=g(x,y)$, $v=h(x,y)$, $w=k(x,y)$). In that case, the chain rule simply replaces the inner derivatives: 
+\begin{equation}
+    \frac{\pd z}{\pd x}=\frac{\pd z}{\pd u}\frac{\pd u}{\pd x}+\frac{\pd z}{\pd w}\frac{\pd w}{\pd x}+\frac{\pd z}{\pd v}\frac{\pd v}{\pd x}
+\end{equation}
+\textbf{Theorem 1:} Let $g:U\subset\R^n\to\R^m$ and $f:V\subset\R^m\to\R^p$. If $g$ is differentiable at $x_0$ and $f$ is differentiable at $y_0=g(x_0)$, we have
+\begin{equation}
+    D(f\circ g)(x_0)=Df(y_0)Dg(x_0)
+\end{equation}
+
+For a differentiable function $f:U\subset\R^n\to\R^m$, the standard derivative properties also hold (recall that $D$ is an $m\times n$ matrix of partial derivatives): 
+\begin{align*}
+    D(cf(x_0))=cDf(x_0) \\
+    D(f(x_0)+g(x_0))=D(f(x_0))+D(g(x_0)) \\
+    D(fg)=D(f)g+fD(g) \\
+    D\left(\frac{f}{g}\right)=\frac{gD(f)-fD(g)}{g^2}
+\end{align*}
+\section{October 7th}
+\subsection{Directional derivatives}
+Sometimes, we want to measure change in a specific direction, not just along $x$ and $y$. This is where \textbf{directional derivatives} are used. \\
+
+\textbf{Definition 1:} If $f:\R^3\to\R$, the directional derivative of $f$ at $\bs{x}$ along the vector $\bs{v}$ is
+\begin{equation}
+    \frac{d}{dt}f(\bs x+t\bs v)\Big|_{t=0}
+\end{equation}
+In other words, how much does $f$ change when we take an infinitesimally small step along $\bs v$? \\
+
+\textbf{Theorem 1:} If $f:\R^3\to\R$ is differentiable, then all directional derivatives exist. The directional derivative is given by 
+\begin{equation}
+    \bs Df\bs v=\nabla f\cdot\bs v=\frac{\pd f}{\pd x}v_1+\frac{\pd f}{\pd y}v_2+\frac{\pd f}{\pd z}v_3
+\end{equation}
+Proof: Assume that $\bs c=x+t\bs v$. Then we have $\frac{d}{dt}f(\bs c(t))=f'(\bs c(t))\cdot\bs c'(t)=\nabla f\cdot \bs v$
+
+Sometimes, the directional derivative is denoted as $D_u$ such that $D_u f(x,y,z)=\nabla f(x,y,z)\cdot\bs u$. Here's a well-known theorem that arises from directional derivatives: \\
+
+\textbf{Theorem 2:} Assuming that $\nabla f(\bs x)=\bs 0$, then $\nabla f(\bs x)$ points in the direction of steepest ascent. 
+
+The gradient is essentially a directional derivative pointing the same amount in each direction. Thus, we have $\nabla f\cdot v=\|\nabla f\|\|v\|\cos\theta\le\|\nabla f\|\|v\|=\|\nabla f\|$ \\
+
+Gradients also have an important property related to level sets. If point $(x_0,y_0,z_0)$ lies on the surface where $f(x,y,z)=k$, then $\nabla f(x_0,y_0,z_0)$ is perpendicular to the surface. \\
+
+To explain this idea, consider a path $\bs c(t)$ on $S$. Since $f(\bs c(t))=k$, the directional derivative is $0$ so we have $f(\bs c(t))=\nabla f(\bs c(t))\cdot \bs c'(t)=0$. This means that $\bs c'(0)$ and the gradient are orthogonal. 
+\subsection{Iterated partial derivatives}
+Similar to single-variable calculus, higher-order partial derivatives also exist. Actually, here's something I forgot to mention: if $f:\R^3\to\R$ is of class $C^1$, then it means that $f$ is continuous and $\pd f/\pd x, \pd f/\pd y$, and $\pd f/\pd z$ exist. Similarly, a function of class $C^2$ means that all second-order derivatives exist. \\
+
+Higher-order partial derivatives are iterative in the sense that you can differentiate with respect to each variable once at a time. For instance, 
+\[
+\frac{\pd^2f}{\pd x^2}=\left(\frac{\pd}{\pd x}\right)\frac{\pd f}{\pd x}, \frac{\pd^2f}{\pd x\pd y}=\left(\frac{\pd}{\pd x}\right)\frac{\pd f}{\pd y}
+\]
+
+The second example is called a \textbf{mixed partial}, since the variables we're differentiating are different. \\
+
+\textbf{Theorem 3:} If $f(x,y)$ is a function of class $C^2$, we have
+\[
+\frac{\pd f}{\pd x\pd y}=\frac{\pd f}{\pd y \pd x}
+\]
+Similarly, all $3!=6$ permutations of mixed partials for a $C^3$ function $f(x,y,z)$ are equal. For instance,
+\[
+\frac{\pd f}{\pd x\pd y\pd z}=\dots=\frac{\pd f}{\pd z\pd y\pd x}
+\]
+
+\section{October 14th}
+Imagine being so bad you have to skip the textbook chapter :skull: wow this class sucks...
+\subsection{Taylor Series for two variables}
+Recall that any $C^\infty$ function $f(x)$ can be written via the Taylor series: 
+\[
+f(x)=f(c)+f'(c)(x-c)+\frac{f''(c)}{2}(x-c)^2+\dots=\sum_{n=0}^\infty \frac{f^{(n)}(c)}{n!}(x-c)^n
+\]
+This idea can be extended to any multivariable function. For a function $f(x,y)$, recall that its linear approximation is
+\[
+P_1(x,y)= f(a,b)+(x-a)f_{x}(a,b)+(y-a)f_y(a,b)
+\]
+Similarly, the second-degree approximation for $f$ can be written as follows: 
+\begin{align*}
+P_2(x,y)=f(a,b)+(x-a)f_{x}(a,b)+(y-a)f_y(a,b)\\+\frac{f_{xx}(a,b)}{2}(x-a)^2+\frac{f_{yy}(a,b)}{2}(y-b)^2+f_{xy}(a,b)(x-a)(y-b)
+\end{align*}
+I uhh... won't go over the proof, but you can think about this intuitively, since you need to consider the impact that all three 2nd degree partial derivatives have. \\
+
+\textbf{Example 1:} Approximate $f(x,y)=xe^y+1$ at $(1,0)$. Answer: trivial by brain.exe
+\[
+f(x,y)\approx 1+x+xy+\frac{y^2}{2}
+\]
+
+Just for fun, I'll put the general two-variable form since it's not that bad to understand either.
+\[
+P_n(x,y)=\sum_{i=0}^n\sum_{j=0}^{n-i} \frac{\frac{d^{(i+j)}f}{\pd x^i\pd y^j}}{i!j!}(x-a)^i(y-b)^j
+\]
+
+\subsection{Taylor Series for $n$-variable functions}
+I'll just take notes on this cuz it might have some useful applications. \\
+
+\textbf{Theorem 1:} Let $f:U\subset\R^n\to\R$ be differentiable at $x_0$. Then the second-degree taylor polynomial is given by
+\[
+f(x_0+h)\approx f(x)+\sum_{i=1}^nh_i\frac{\pd f}{\pd x_i}\Big|_{x}+\frac{1}{2}\sum_{i,j=1}^nh_ih_j\frac{\pd f}{\pd x_i\pd x_j}\Big|_{x}
+\]
+
+Now just for \textbf{EXTRAAAA} fun, let's describe the general Taylor series:
+\begin{align*}
+f(x_0+h)=f(x_0)+\sum_{i=1}^nh_i\frac{\pd f}{\pd x_i}\Big|_{x_0}+\frac{1}{2}\sum_{i,j=1}^nh_ih_j\frac{\pd f}{\pd x_i\pd x_j}\Big|_{x_0}+\\ \frac{1}{3!}\sum_{i,j,k=1}^nh_ih_jh_k\frac{\pd f}{\pd x_i\pd x_j\pd x_k}\Big|_{x_0}+\dots
+\end{align*}
+In other words (this formula isn't actually that scary if you break down what's going on),
+\begin{align*}
+    f(\bs x+\bs h)=\sum_{k=0}^\infty \frac{1}{k!}\sum_{a_1,a_2,\dots,a_k=1}^n\left(\frac{\pd f}{\pd x_{a_1}\pd x_{a_2}\dots \pd x_{a_k}}\Big|_{\bs x}\prod_{i=1}^k h_{a_i}\right)
+\end{align*}
+
+\section{October 19th}
+Exam 1; no content covered. (Edit: sold...)
+\section{October 21st}
+\subsection{Maxima and Minima}
+Extrema are essentially points where a function reaches a maximum or minimum value. \\
+
+\textbf{Definition 1:} If $f:U\subset\R^n\to\R$, a point $x_0\in U$ is a \textbf{local minimum} if there exists a neighborhood $V$ such that $f(x)\ge f(x_0)$ for all $x\in V$. Similarly, $x_0$ is a \textbf{local maximum} if $f(x)\le f(x_0)$ for all $x\in V$. The point $x_0$ is considered a critical point if no derivative exists or $\bs Df(x_0)=\bs 0$. \\
+
+There is one new idea for multivariable functions which is a \textbf{saddle point}. This is a point that's neither a local maximum or minimum; it rises in some directions and falls in others. 
+
+\subsection{Second derivative test}
+Recall that in single-variable calculus, the type of critical point can be determined by the second derivative test. Because my class is goofy, most problems will probably involve two-variable functions. \\
+
+\textbf{Theorem 1:} Let $f(x,y)$ be a class $C^2$ function. The point $(x_0,y_0)$ is a local minimum if these three conditions hold: 
+\begin{enumerate}
+    \item $f_x(x_0,y_0)=f_y(x_0,y_0)=0$
+    \item $f_{xx}(x_0,y_0)>0$ 
+    \item $D=f_{xx}(x_0,y_0)f_{yy}(x_0,y_0)-f_{xy}(x_0,y_0)^2>0$. This quantity is the discriminant of the critical point. If $D>0$ but (ii) is $<0$ instead, then the point is a local maximum. If $D<0$, we have a saddle point. 
+\end{enumerate}
+
+One thing that's worth mentioning is that the second-order partial derivatives can be written as a \textbf{Hessian} matrix $H$. We can actually interpret $D$ as the determinant of the Hessian. 
+\[
+H=\begin{bmatrix}
+    \frac{\pd f}{\pd x\pd x} & \frac{\pd f}{\pd x\pd y} \\
+    \frac{\pd f}{\pd y\pd x} & \frac{\pd f}{\pd y\pd y}
+\end{bmatrix} \implies D=\det H
+\]
+\section{October 26th}
+\subsection{Lagrange Multipliers}
+Sometimes, it's also helpful to find the critical points of a function \textbf{subject} to some constraint. Consider the function $f(x,y)$ subject to a constraint $g(x,y)=c$ for some constant $c$. Lagrange multipliers tell us how to optimize $f$ given $g$. \\
+
+\textbf{Theorem 1:} Supose that $f:U\subset\R^n\to\R$ and $g:U\subset\R^n\to\R$ are $C^1$ real-valued functions. Suppose that $x_0\in U$ such that $f$ is subject to $g(x_0)=c$ and $\nabla g(x_0)\ne 0$, then there exists a real number $\lambda$ such that $$\nabla f(x_0)=\lambda\nabla g(x_0)$$
+\section{October 28th}
+\subsection{Implicit Function Theorem}
+The Implicit Function Theorem tells us when an equation involving two or more variables can be
+used to express one variable as a differentiable function of the others, at least near a particular point. \\
+
+For instance, equations in the form $F(x,y)=0$ allow us to model $y=f(x)$ even if solving explicitly for $y$ is difficult. \\
+
+\textbf{Theorem 1:} Suppose that $F(x,y)$ is continously differentiable near a point $(a,b)$ where $F(x,y)=F(a,b)=0$ and $\frac{\pd F}{\pd y}(a,b)\neq 0$. Then there exists a function $y=f(x)$ near $x=a$ such that $f(a)=b$ and $F(x,f(x))=0$. Moreover, the derivative is given by \[f'(x)=-\frac{\frac{\pd F}{\pd x}}{\frac{\pd F}{\pd y}}\]
+
+\textbf{Theorem 2: (General case)} Let $F:\R^{n+m}\to\R^m$ be continuously differentiable. Suppose that $F(a,b)=0$. Then there exists a differentiable function $y=f(x)$ \\
+
+\textbf{Example 1:} Given $F(x,y)=x^2+xy+y^2-3=0$, can $y$ be expressed as a function of $x$ near $(1,1)$? 
+
+This is quite trivial. We have $F(1,1)=0$ and $\pd F/\pd y$ exists, so the function holds. 
+
+\subsection{Inverse Function Theorem}
+This is just an extension of the Calc AB definition. \\
+
+\textbf{Theorem 3}: Let $f:\R^n\to\R^n$ be continuously differentiable. Suppose that $f(a)=b$ and the Jacobian matrix $\bs Df(a)$ is invertible. Then $f$ has a differentiable inverse such that \[
+\bs D(f^{-1})(b)=[\bs Df(a)]^{-1}
+\]
+
+\textbf{Example 2:} Consider \[f(x,y)=\begin{bmatrix}x+y\\x-y\end{bmatrix}\]
+The jacobian matrix is \[Df(x,y)=\begin{bmatrix}
+    \pd f_1/\pd x & \pd f_1/\pd y \\ \pd f_2/\pd x & \pd f_2/\pd y
+\end{bmatrix}=\begin{bmatrix}
+    1 & 1 \\ 1 & -1
+\end{bmatrix}\]
+The determinant is $-2$, so the Jacobian is invertible. 
+
+\subsection{Arc Length}
+INTEGRALS YAAYYYYYYY!!!! Anyways, this is an extension of how arc length was taught in Calc BC. \\
+
+Given a smooth curve $\bs r(t)=\langle x(t),y(t),z(t)\rangle$ from $t\in [a,b]$, the arc length $L$ is \begin{equation}
+    L=\int_a^b \|\bs r'(t)\| dt=\int_a^b \sqrt{x'(t)^2+y'(t)^2+z'(t)^2} dt
+\end{equation}
+
+\textbf{Example 3:} Find the arc length of $\bs r(t)=\langle 2t,3\sin(2t),3\cos(2t)\rangle$ from $0\le t\le 2\pi$. We have \begin{align*}
+L=\int_0^{2\pi} \sqrt{(2)^2+(6\cos(2t))^2+(-6\sin(2t))^2} dt\\
+=\int_0^{2\pi} \sqrt{4+36\sin^2(2t)+36\cos^2(2t)} dt \\
+=\int_0^{2\pi} \sqrt{40}dt=2(2\pi)\sqrt{10} 
+=4\pi\sqrt{10}\end{align*}
+
+\section{November 2nd}
+\subsection{Divergence and Curl}
+The del operator, $\nabla$, is used to calculate curl, div, and grad of vector fields. \\
+
+\textbf{Definition 1:} If $\bs F=F_1\hat i+F_2\hat j+F_3\hat k$, the divergence of $\bs F$ is \begin{equation}
+    \text{div}\bs F=\nabla\cdot\bs F=\frac{\pd F_1}{\pd x}+\frac{\pd F_2}{\pd y}+\frac{\pd F_3}{\pd z}
+\end{equation}
+
+Geometrically, we can interpret the divergence as how much the field spreads out at a certain point. Positive divergence indicates that the field behaves like a source: More vectors flow outward than inward. Similarly, negative divergence suggests that the source behaves like a sink. \\
+
+\textbf{Definition 2:} If $\bs f=F_1\hat i+F_2\hat j+F_3\hat k$, the curl of the vector field is defined as \begin{equation}
+    \operatorname{curl}\bs F=\nabla\times\bs F=\begin{vmatrix}
+        \hat i & \hat j & \hat k \\
+        \frac{\pd}{\pd x} & \frac{\pd}{\pd y} & \frac{\pd}{\pd z} \\ F_1 & F_2 & F_3
+    \end{vmatrix}
+\end{equation}
+
+Curl can be interpreted as the tendency for a field to rotate about a point. A nonzero curl indicates that the field has a rotational tendency, and vice versa. For 2d vector fields, curl can also be expressed as a scalar, since the result only involves the $\hat k$ vector component. \\
+
+\textbf{Theorem 1:} For any $C^2$ function, we have \[\nabla\times(\nabla\bs F)=0\]
+So the curl of the gradient is the zero vector. This is clear since each co-factor cancels out. \\
+
+\textbf{Theorem 2:} For any $C^2$ vector field, we have \[
+\operatorname{div}\operatorname{curl}\bs F=\nabla\cdot(\nabla\times\bs F)=0
+ \]
+
+Finally, the \textbf{Laplacian} is an operator defined as the divergence of a gradient. It measures how much a function changes relative to its surrounding values: \[
+\nabla^2f=\frac{\pd^2f}{\pd x^2}+\frac{\pd^2f}{\pd y^2}+\frac{\pd^2f}{\pd z^2}
+\]
+
+\section{November 4th}
+Very similar in content to 17.1, so I will skip. 
+
+\section{November 9th}
+\subsection{Double Integrals}
+When working with two-variable functions, we usually want to integrate over a region $R$. For now, consider the rectangular region $R=[a,b]\times[c,d]$ where $a\le x\le b$ and $c\le y\le d$. The volume over $R$ of $f(x,y)$ can be expressed as a double integral: \begin{equation}
+    \iint_R f(x,y)dA=\iint_R f(x,y)dxdy
+\end{equation}
+
+For rectangular regions such as $R$, we can reduce double integrals into iterated integrals such that \[\iint_R f(x,y)dA=\int_c^d\left(\int_a^b f(x,y)dx\right)dy
+=\int_a^b\left(\int_c^d f(x,y)dy\right)dx\]
+
+For a continuous function, \textbf{Fubini's Theorem} states that an iterated integral can be evaluated in any order, similar to mixed partials. \\
+
+\textbf{Example 1:} Evaluate the integral \[\iint_S\cos(x)\sin(y)dxdy\] where $S=[0,\pi/2]\times[0,\pi/2]$. We have \begin{align*}
+\iint_S\cos(x)\sin(y)dxdy=\int_0^{\pi/2}\int_0^{\pi/2}\cos(x)\sin(y)dxdy \\=\int_0^{\pi/2}\sin(y)[\sin(\pi/2)-\sin(0)]dy=\int_0^{\pi/2}\sin(y)dy=1
+\end{align*}
+
+\section{November 16th}
+Clearly, a rectangular region can be expressed as the Cartesian product $R=[a,b]\times[c,d]$. Aside from some stuff covered in the previous lesson, here are some useful properties of double integrals: \\
+
+\textbf{\#1:} Sum and difference property. \begin{equation}
+    \iint_{R}f(x,y)\pm g(x,y)dA=\iint_Rf(x,y)dA\pm\iint_R g(x,y)dA
+\end{equation}
+\textbf{\#2:} Constant multiple property. \begin{equation}
+    \iint_R cf(x,y)dA=c\iint_R f(x,y)dA
+\end{equation}
+\textbf{\#3:} Comparison property. If $f(x,y)\ge g(x,y)$ for all $x,y\in\R$, then \begin{equation}
+    \iint_R f(x,y)dA\ge\iint_R g(x,y)dA
+\end{equation}
+\textbf{\#4:} Additivity over regions. If $R=R_1\cup R_2$ and $R_1\cap R_2=\emptyset$, then \begin{equation}
+    \iint_Rf(x,y)dA=\iint_{R_1}f(x,y)dA+\iint_{R_2}f(x,y)dA
+\end{equation}
+
+\textit{But I falter on the forethought
+I keep on running like a chicken with its head cut off
+Achromatic twisted aeronaut
+A birdbrain, baby, I don't know when I'm supposed to stop
+Hit me with the flap down, crash into the soft ground (foul)
+Ain't no fellow feathers falling for a freak (so weak)
+So put my neck up on the chopping block
+A birdbrain, baby, I don't think my head is coming off
+Baby, I don't know when I'm supposed to stop
+Baby, I don't know when I'm supposed to stop
+}
+
+\section{November 18th}
+\subsection{Integrals over general regions}
+Let $D$ be a bounded region in the xy-plane. This means that the region can be enclosed in some rectangle $R$. Consider a function $F:R\to f(D)$ such that \[
+F(x,y)=\begin{cases}
+    f(x,y)\text{ if }(x,y)\in D \\
+    0\text{ if }(x,y)\notin D
+\end{cases}
+\]
+Therefore, the integral over a general region $D$ is defined where \[\iint_D f(x,y)dA=\iint_R F(x,y)dA\]
+\subsection{Type I/II regions}
+If $f$ is continuous on a Type I region $D$, then \[\iint_D f(x,y)dA=\int_a^b\int_{g_1(x)}^{g_2(x)}f(x,y)dydx\]
+where $g_1$ and $g_2$ are continuous on $[a,b]$. In general, $D$ can be described as a region where \[
+D=\{(x,y):a\le x\le b, g_1(x)\le y\le g_2(x)\}
+\]
+Notice that you're essentially "sliding" across the $x$-axis and integrating over only the interval that encloses $D$. \\
+
+Similarly, if $f$ is continuous on a \textbf{Type II} region $D$, then \[
+\iint_Df(x,y)dA=\int_a^b\int_{h_1(y)}^{h_2(y)}f(x,y)dxdy
+\]
+
+\textbf{Example 1}: Evaluate \[\iint_D xy dA\] bounded by $y=x-1$ and $y^2=2x+6$. \\
+Doing some algebra, we see that the two graphs are bounded by $x=-1$ and $x=5$. Since $2x+6>0$ and $y=\sqrt{2x+6}$ in this range, we have \begin{align*}
+\iint_DxydA=\int_{-1}^5\int_{x-1}^{\sqrt{2x+6}} xy dydx=
+\int_{-1}^5\frac{xy^2}{2}\Big|_{x-1}^{\sqrt{2x+6}}dx \\
+=\int_{-1}^5\frac{x}{2}(x+5)dx=\int_{-1}^5 \frac{x^2}{2}+\frac{5x}{2}dx\\=\frac{x^3}{6}+\frac{5x^2}{4}\Big|_{-1}^6=\boxed{81-\frac{13}{12}}
+\end{align*}
+
+\section{November 23rd}
+\subsection{Changing the order of integration}
+A region $D$ is simple if it's both x-simple and y-simple. A region is x-simple if it can be described by vertical slices and y-simple if it can by horizontal slices. Note that a region is x-simple if it can be described as $a\le x\le b$ and $\phi_1(x)\le y\le \phi_2(x)$, and vice versa. So, if it's easier to integrate a y-simple region compared to an x-simple region, we can rewrite a double integral such that \begin{equation}
+    \iint_D f(x,y)dA=\int_a^b\int_{\phi_1(x)}^{\phi_2(x)} f(x,y)dydx
+    =\int_c^d\int_{\psi_1(y)}^{\psi_2(y)} f(x,y)dxdy
+\end{equation}
+
+\textbf{Example 1:} Evaluate the integral \[\int_0^1\int_x^1 e^{y^2}dydx\]
+Notice that the region $D=[0,1]\times [x,1]$ is the upper half of the graph $x=y$. If we express $D$ as an y-simple region, then $D=[0,y]\times [0,1]$ so we have \[
+\int_0^1\int_0^ye^{y^2}dxdy=\int_0^1 ye^{y^2}dy
+\]
+Applying $u=y^2$, we get
+\[
+\int_0^1 e^udu=e^u\Big|_0^1=e-1
+\]
+
+\section{December 3rd}
+
+Exam \#2, no content. 
+
+\section{December 7th}
+\subsection{Triple Integrals}
+Obviously the idea is fairly straightforward: for a rectangular box $B=[a,b]\times[c,d]\times[r,s]$, the integral over $B$ can be expressed as \[
+\iiint_B f(x,y,z)dV=\int_a^b\int_c^d\int_r^s f(x,y,z)dzdydx
+\]
+
+For some region $E=\{(x,y,z):a\le x\le b, g_1(x)\le y\le g_2(x), u_1(x,y)\le z\le u_2(x,y)\}$, the integral can be described as follows: \[
+\iiint_E f(x,y,z)dV=\int_a^b\int_{g_1(x)}^{g_2(x)}\int_{u_1(x,y)}^{u_2(x,y)} f(x,y,z)dzdydx
+\]
+
+Often, we can describe $D$ as the projection of $E$ onto the xy-plane such that $x,y\in D$ for all points in $E$. Then, the integral becomes \[
+\iiint_E f(x,y,z)dV=\iint_D\left[\int_{u_1(x,y)}^{u_2(x,y)} f(x,y,z) dz\right] dA
+\]
+
+\section{December 9th}
+\subsection{Maps from $\R^2$ to $\R^2$}
+Sometimes, it's difficult to integrate over regions in the $ xy$-plane, so it helps to transform them into a different coordinate system via a map $T: D^*\to\R^2$. For instance, consider the transformation $T(r,\theta)=(r\cos\theta, r\sin\theta)$. Knowing some linear algebra, it's also easy to see that $T(x)=Ax$ for some $2\times 2$ matrix with nonzero determinant. \\
+
+Moreover, a transformation is called \textbf{one-to-one} (or injective) if two points cannot map to the same point (i.e., $T(x)=T(y)\implies x=y$). Similarly, a transformation is called \textbf{onto} if all points in the codomain are obtainable via the transformation (i.e., $w\in W\implies Tv=w \text{ for } v\in V$).
+
+\subsection{Change of Variables}
+Consider a transformation in the $uv$-plane to the $xy$-plane where $T(u,v)=(x,y)$, $x=g(u,v)$ and $y=h(u,v)$. The Jacobian determinant measures how much a transformation changes area. \begin{equation}
+    J(u,v)=\frac{\pd(x,y)}{\pd(u,v)}=\begin{vmatrix}
+        \frac{\pd x}{\pd u} & \frac{\pd x}{\pd v} \\
+        \frac{\pd y}{\pd u} & \frac{\pd y}{\pd v}
+    \end{vmatrix}
+\end{equation}
+
+The area element changes such that $dA=|J(u,v)|dudv$. Note that the absolute value sign applies to the Jacobian. \\
+
+Using the same idea, a double integral over region $R=T(S)$ can be rewritten as an integral over $S$ such that \begin{align}
+    \iint_R f(x,y)dA=\iint_S f(g(u,v),h(u,v))|J(u,v)|dudv \\
+    =\iint_S f(g(u,v),h(u,v))\left(\frac{\pd x}{\pd u}\frac{\pd y}{\pd v}-\frac{\pd x}{\pd v}\frac{\pd y}{\pd u}\right) du dv
+\end{align}
+\end{document}x6
